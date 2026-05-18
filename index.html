@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link  rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game">
+    <h1> GUESS THE NUMBER</h1>
+    <input type="number" id="guess" value="" placeholder="1-10"/> 
+    <div class="btn">
+    <button onclick="game()">check</button></div>
+    <div>
+    <p id="ans">You are wrong/right</p>
+    <p id="score">Score:10</p></div>
+    </div>
+</body>
+</html>
+<script>
+    var guess = document.getElementById("guess")
+    var ans =document.getElementById("ans")
+    var score= document.getElementById("score")
+    var tscore=10
+    var enternumber= math.floor(math.random ()*10)+1
+    function game(){
+          var num=guess.value
+        if(enternumber == num){
+         console.log("You Are Write")
+          ans.textContent="Right"
+         alert("you won")
+        }
+        else if(tscore<=0){
+           score.textContent="Its Over"
+            alert("its over")
+        }
+           
+        else{
+            tscore  = tscore-1
+            score.textContent="score:"+tscore
+            ans.textContent="wrong"
+        }
+    }
+</script>
